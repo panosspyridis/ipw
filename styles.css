@@ -117,6 +117,9 @@ table.dates th { width: 55%; font-size: 16px; }
 .person strong { display: block; font-size: 16px; }
 .person span { color: var(--muted); font-size: 15px; }
 
+.legal h3 { margin-top: 28px; }
+.legal p { max-width: 72ch; }
+
 /* Footer */
 .site-footer { background: var(--navy); color: #d6e6ee; padding: 32px 0; font-size: 15px; }
 .site-footer a { color: var(--white); }
