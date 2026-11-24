@@ -59,6 +59,20 @@ h1, h2, h3, .brand, .btn, table.dates th, .person strong {
   font-size: clamp(24px, 3.4vw, 36px); line-height: 1.2;
   color: var(--navy); margin: 0 auto 28px; max-width: 22em;
 }
+.hero.series .curves { width: 100%; max-width: 420px; height: auto; display: block; margin: 8px auto 24px; }
+.hero.series h1 { font-size: clamp(28px, 4.6vw, 48px); margin-bottom: 16px; }
+.hero .lead { margin: 0 auto 28px; max-width: 46ch; font-size: 19px; color: var(--muted); }
+
+.event {
+  display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 36px; align-items: center;
+  background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--green);
+  padding: 28px; text-decoration: none; color: var(--navy);
+}
+.event:hover { border-color: var(--teal); color: var(--navy); }
+.event img { width: 100%; height: auto; display: block; }
+.event h3 { font-size: 22px; }
+.event .btn { margin: 8px 0 0; }
+
 .hero-band { height: 8px; background: linear-gradient(90deg, var(--navy) 0 33.3%, var(--green) 33.3% 66.6%, var(--teal) 66.6% 100%); }
 
 .btn {
@@ -114,7 +128,8 @@ table.dates th { width: 55%; font-size: 16px; }
   .site-header { position: static; }
   html { scroll-padding-top: 0; }
   .hero .wrap { padding-top: 28px; padding-bottom: 40px; }
-  .cols, .cards, .people { grid-template-columns: 1fr; gap: 20px; }
+  .cols, .cards, .people, .event { grid-template-columns: 1fr; gap: 20px; }
+  .event { padding: 20px; }
   section { padding: 44px 0; }
   h2 { font-size: 25px; }
   table.dates th { width: 50%; }
