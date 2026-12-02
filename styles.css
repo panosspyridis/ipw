@@ -109,6 +109,9 @@ ul.ticks li::before { content: ""; position: absolute; left: 0; top: 17px; width
 table.dates { border-collapse: collapse; width: 100%; max-width: 720px; }
 table.dates th, table.dates td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.dates th { width: 55%; font-size: 16px; }
+table.dates.editions { max-width: 860px; }
+table.dates.editions th { width: auto; font-size: 15px; }
+table.dates.editions td:first-child { width: 4.5em; font-family: var(--font-head); font-weight: 900; }
 .tba, .note { color: var(--muted); font-style: italic; }
 .note { font-size: 15px; }
 
