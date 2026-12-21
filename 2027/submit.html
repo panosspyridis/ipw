@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper submission – IPW 2027, Thessaloniki</title>
+  <meta name="description" content="Submit your short paper to the International Probabilistic Workshop IPW 2027, Thessaloniki.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    form.submit { max-width: 860px; }
+    form.submit fieldset { border: 0; margin: 0 0 36px; padding: 0; min-width: 0; }
+    form.submit legend { font-family: var(--font-head); font-weight: 900; font-size: 19px; padding: 0; margin-bottom: 12px; }
+    .field { margin-bottom: 16px; }
+    .field label, .field .label { display: block; font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+    .field input { width: 100%; font: inherit; color: var(--navy); background: var(--white); border: 1px solid #7f98a8; border-radius: 4px; padding: 9px 11px; }
+    .field input:focus-visible, .btn:focus-visible, .check input:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+    .hint { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .author { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--teal); padding: 18px 20px; margin-bottom: 16px; }
+    .author-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin: 6px 0; }
+    .check input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: var(--green); }
+    .link-btn { background: none; border: 0; padding: 4px; font: inherit; font-size: 14px; color: #026b87; text-decoration: underline; cursor: pointer; }
+    form.submit .btn, .result .btn { cursor: pointer; margin-left: 0; font-size: 15px; }
+    .btn[disabled] { opacity: .55; cursor: default; }
+    code.fname { font-family: Consolas, Menlo, monospace; font-size: 15px; overflow-wrap: anywhere; }
+    .namebox { background: var(--white); border: 1px solid var(--line); padding: 12px 16px; }
+    .status { margin-top: 16px; font-weight: bold; }
+    .status.error { color: #a3201d; }
+    .result { background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--green); padding: 28px; max-width: 860px; }
+    .hp { position: absolute; left: -9999px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 820px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">IPW <span>2027</span> | THESSALONIKI</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">IPW 2027</a>
+      <a href="./#dates">Key dates</a>
+      <a href="./#papers">Papers</a>
+      <a href="submit.html" aria-current="page">Submit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Paper submission</h2>
+      <div class="cols">
+        <div>
+          <p>Your paper should be 4 to 6 pages in total, including figures, tables, references, acknowledgements and appendices. Please prepare it with the IPW 2027 template and submit it in both Word (.doc or .docx) and PDF format.</p>
+          <p>Review comments and revision recommendations will be sent to you by email from the IPW 2027 organisers. The submission deadline is <strong>31 March 2027</strong>.</p>
+          <p><a class="btn ghost" style="margin-left:0" href="IPW-2027-Paper-template.docx" download>Download the paper template (Word)</a></p>
+        </div>
+        <div>
+          <p><strong>Filename</strong><br><code class="fname">IPW-2027_[family name of first author]-[one of your keywords]-[revision number]</code></p>
+          <p><strong>Example</strong><br><code class="fname">IPW-2027_Spyridis-probability-0</code></p>
+          <p>The revision number is 0 for the first submission. The form below names your files this way for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <noscript><p><strong>This form needs JavaScript.</strong> Without it, please name your files as shown above and use the <a href="https://owncloud.auf.uni-rostock.de/index.php/s/mOufQMv9uk9IKW5">upload folder</a> directly.</p></noscript>
+
+      <form class="submit" id="form" hidden>
+        <fieldset>
+          <legend>Paper</legend>
+          <div class="field">
+            <label for="title">Paper title</label>
+            <input id="title" required maxlength="120" autocomplete="off">
+            <p class="hint">Up to 120 characters, no abbreviations.</p>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="keyword">Keyword for the filename</label>
+              <input id="keyword" required maxlength="40" autocomplete="off">
+              <p class="hint">One of the keywords in your paper.</p>
+            </div>
+            <div class="field">
+              <label for="revision">Revision number</label>
+              <input id="revision" type="number" required min="0" max="20" step="1" value="0">
+              <p class="hint">0 for the first submission, 1 for the first revision, and so on.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Authors</legend>
+          <p class="hint" style="margin-bottom:14px">List the authors in the order in which they appear on the paper.</p>
+          <div id="authors"></div>
+          <button type="button" class="btn ghost" id="add">Add another author</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Files</legend>
+          <div class="row">
+            <div class="field">
+              <label for="word">Word file</label>
+              <input id="word" type="file" required accept=".doc,.docx">
+            </div>
+            <div class="field">
+              <label for="pdf">PDF file</label>
+              <input id="pdf" type="file" required accept=".pdf">
+            </div>
+          </div>
+          <div class="namebox">Your files will be saved as<br><code class="fname" id="preview"></code></div>
+        </fieldset>
+
+        <label class="check"><input type="checkbox" id="consent" required><span>All co-authors agree to this submission and to their details being passed on. I have read the <a href="../privacy.html#submission" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input id="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <p style="margin-top:20px"><button type="submit" class="btn" id="send">Submit paper</button></p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="result" id="done" tabindex="-1" hidden>
+        <h3 id="doneHead"></h3>
+        <p id="doneText"></p>
+        <ul class="ticks" id="doneFiles"></ul>
+        <p style="margin-top:16px">Sent <span id="doneTime"></span>. No confirmation email is sent, so please save or print this page for your records.</p>
+        <button type="button" class="btn ghost" onclick="window.print()">Print this page</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>IPW 2027</strong> · International Probabilistic Workshop · 29 August – 1 September 2027 · Thessaloniki, Greece</p>
+    <p><a href="../">International Probabilistic Workshop – series home</a></p>
+    <p><a href="../imprint.html">Imprint</a> · <a href="../privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<template id="authorTpl">
+  <div class="author" role="group">
+    <div class="author-head"><strong class="num"></strong><button type="button" class="link-btn remove">Remove</button></div>
+    <div class="row">
+      <div class="field"><label>First name</label><input data-f="first" required maxlength="80"></div>
+      <div class="field"><label>Family name</label><input data-f="family" required maxlength="80"></div>
+    </div>
+    <div class="field"><label>Affiliation</label><input data-f="affiliation" required maxlength="250"><p class="hint">Institute, university, city, country</p></div>
+    <div class="field"><label>Email</label><input data-f="email" type="email" required maxlength="150"></div>
+    <label class="check"><input type="checkbox" data-f="corresponding"><span>Corresponding author</span></label>
+    <label class="check"><input type="checkbox" data-f="presenting"><span>Presenting author</span></label>
+  </div>
+</template>
+
+<script>
+(function () {
+  'use strict';
+  // Upload-only ownCloud folder: files can be added through this link, not listed or read.
+  var SHARE = 'mOufQMv9uk9IKW5';
+  var DAV = 'https://owncloud.auf.uni-rostock.de/public.php/webdav/';
+  var FOLDER = 'https://owncloud.auf.uni-rostock.de/index.php/s/' + SHARE;
+  var MAX_MB = 50;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), list = $('authors'), status = $('status');
+  var uploaded = new Map(); // files that already arrived, so that a retry does not send them twice
+  var seq = 0;
+
+  function addAuthor() {
+    var el = $('authorTpl').content.firstElementChild.cloneNode(true);
+    el.querySelectorAll('.field').forEach(function (f) {
+      var id = 'a' + (++seq);
+      f.querySelector('input').id = id;
+      f.querySelector('label').htmlFor = id;
+    });
+    el.querySelector('.remove').onclick = function () { el.remove(); renumber(); };
+    list.appendChild(el);
+    renumber();
+    return el;
+  }
+  function renumber() {
+    var all = list.children;
+    for (var i = 0; i < all.length; i++) {
+      var t = 'Author ' + (i + 1);
+      all[i].querySelector('.num').textContent = t;
+      all[i].setAttribute('aria-label', t);
+      all[i].querySelector('.remove').hidden = all.length === 1;
+    }
+    preview();
+  }
+  function authors() {
+    return Array.from(list.children).map(function (el) {
+      var a = {};
+      el.querySelectorAll('[data-f]').forEach(function (i) {
+        a[i.dataset.f] = i.type === 'checkbox' ? i.checked : i.value.trim();
+      });
+      return a;
+    });
+  }
+
+  // Plain letters and digits only, so that filenames work on every system.
+  function clean(s) {
+    var map = { 'ß': 'ss', 'ø': 'o', 'Ø': 'O', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D', 'æ': 'ae', 'Æ': 'Ae', 'œ': 'oe', 'Œ': 'Oe', 'ı': 'i' };
+    return s.replace(/[ßøØłŁđĐæÆœŒı]/g, function (c) { return map[c]; })
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '');
+  }
+  function base() {
+    return 'IPW-2027_' + clean(authors()[0].family) + '-' + clean($('keyword').value) + '-' + parseInt($('revision').value, 10);
+  }
+  function preview() {
+    var ready = list.children.length && clean(authors()[0].family) && clean($('keyword').value) && $('revision').value !== '';
+    $('preview').textContent = ready ? base() + '.docx and .pdf' : 'IPW-2027_[family name]-[keyword]-[revision number]';
+  }
+
+  function say(text, error) {
+    status.textContent = text;
+    status.classList.toggle('error', !!error);
+  }
+  function fail(text, el) { say(text, true); if (el) el.focus(); return false; }
+
+  function check() {
+    var a = authors();
+    if (!clean(a[0].family)) return fail('Please write the first author\u2019s family name in Latin letters.', list.querySelector('[data-f=family]'));
+    if (!clean($('keyword').value)) return fail('Please write the keyword in Latin letters.', $('keyword'));
+    if (!a.some(function (x) { return x.corresponding; })) return fail('Please tick the corresponding author.', list.querySelector('[data-f=corresponding]'));
+    if (!a.some(function (x) { return x.presenting; })) return fail('Please tick the presenting author.', list.querySelector('[data-f=presenting]'));
+    var files = [[$('word'), /\.docx?$/i, 'The Word file must end in .doc or .docx.'], [$('pdf'), /\.pdf$/i, 'The PDF file must end in .pdf.']];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i][0].files[0];
+      if (!files[i][1].test(f.name)) return fail(files[i][2], files[i][0]);
+      if (!f.size) return fail('The file \u201c' + f.name + '\u201d is empty.', files[i][0]);
+      if (f.size > MAX_MB * 1048576) return fail('The file \u201c' + f.name + '\u201d is larger than ' + MAX_MB + ' MB.', files[i][0]);
+    }
+    return true;
+  }
+
+  // Resolves with true if the server confirmed the file, or false if the file was sent in full but
+  // the reply is hidden. ownCloud hides it unless the administrator lists this website's domain in
+  // its "cors.allowed-domains" setting; once that is done, every upload is confirmed.
+  function put(name, body, label) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest(), sent = false;
+      x.open('PUT', DAV + encodeURIComponent(name));
+      x.setRequestHeader('Authorization', 'Basic ' + btoa(SHARE + ':'));
+      x.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+      x.setRequestHeader('OC-Autorename', '1'); // never replace a file that is already there
+      x.setRequestHeader('Content-Type', 'application/octet-stream');
+      x.upload.onprogress = function (e) {
+        if (e.lengthComputable) say(label + ' ' + Math.floor(100 * e.loaded / e.total) + '%');
+      };
+      x.upload.onload = function () { sent = true; };
+      x.onload = function () { x.status >= 200 && x.status < 300 ? resolve(true) : reject(new Error('HTTP ' + x.status)); };
+      x.onerror = function () { sent ? resolve(false) : reject(new Error('not sent')); };
+      say(label);
+      x.send(body);
+    });
+  }
+  async function sendOnce(name, file, label) {
+    var key = [name, file.name, file.size, file.lastModified].join('|');
+    if (!uploaded.has(key)) uploaded.set(key, await put(name, file, label));
+    return uploaded.get(key);
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if ($('website').value || !check()) return;
+    var b = base(), word = $('word').files[0], pdf = $('pdf').files[0], now = new Date();
+    var wordName = b + word.name.match(/\.docx?$/i)[0].toLowerCase(), pdfName = b + '.pdf';
+    var record = {
+      submitted_utc: now.toISOString(),
+      title: $('title').value.trim(),
+      keyword: $('keyword').value.trim(),
+      revision: parseInt($('revision').value, 10),
+      authors: authors(),
+      word_file: wordName, pdf_file: pdfName,
+      original_word_name: word.name, original_pdf_name: pdf.name
+    };
+    $('send').disabled = true;
+    try {
+      var ok = await sendOnce(wordName, word, 'Uploading the Word file (1 of 2)\u2026');
+      ok = await sendOnce(pdfName, pdf, 'Uploading the PDF file (2 of 2)\u2026') && ok;
+      var stamp = record.submitted_utc.replace(/[-:]/g, '').replace(/\..*/, 'Z');
+      ok = await put(b + '_details_' + stamp + '.json', new Blob([JSON.stringify(record, null, 2)]), 'Saving the author details\u2026') && ok;
+    } catch (err) {
+      say('The upload did not finish. Please check your connection and press \u201cSubmit paper\u201d again. If it keeps failing, name your files as shown above and use this folder: ', true);
+      var link = document.createElement('a');
+      link.href = FOLDER; link.textContent = 'direct upload folder';
+      status.appendChild(link);
+      $('send').disabled = false;
+      return;
+    }
+    $('doneHead').textContent = ok ? 'Your paper has been submitted' : 'Your paper has been sent';
+    $('doneText').textContent = ok ? 'Thank you. We have received:' : 'Thank you. These files were sent to the IPW 2027 organisers:';
+    [record.title, wordName, pdfName].forEach(function (t) {
+      var li = document.createElement('li'); li.textContent = t; $('doneFiles').appendChild(li);
+    });
+    $('doneTime').textContent = now.toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' });
+    form.hidden = true;
+    $('done').hidden = false;
+    $('done').focus();
+    $('done').scrollIntoView({ block: 'center' });
+  });
+
+  form.addEventListener('input', preview);
+  $('add').onclick = function () { addAuthor().querySelector('input').focus(); };
+  addAuthor();
+  form.hidden = false;
+})();
+</script>
+
+</body>
+</html>
