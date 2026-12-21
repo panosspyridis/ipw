@@ -95,7 +95,7 @@
 
         <fieldset>
           <legend>Authors</legend>
-          <p class="hint" style="margin-bottom:14px">List the authors in the order in which they appear on the paper.</p>
+          <p class="hint" style="margin-bottom:14px">List the authors in the order in which they appear on the paper. Tick at least one corresponding author and at least one presenting author; this can be the same person.</p>
           <div id="authors"></div>
           <button type="button" class="btn ghost" id="add">Add another author</button>
         </fieldset>
@@ -189,6 +189,7 @@
       all[i].setAttribute('aria-label', t);
       all[i].querySelector('.remove').hidden = all.length === 1;
     }
+    clearErrors();
     preview();
   }
   function authors() {
@@ -219,14 +220,24 @@
     status.textContent = text;
     status.classList.toggle('error', !!error);
   }
-  function fail(text, el) { say(text, true); if (el) el.focus(); return false; }
+  // Show the message next to the field itself, as the browser does for empty required fields.
+  function fail(text, el) {
+    say(text, true);
+    el.setCustomValidity(text);
+    el.reportValidity();
+    return false;
+  }
+  function clearErrors() {
+    Array.from(form.elements).forEach(function (i) { if (i.setCustomValidity) i.setCustomValidity(''); });
+    if (status.classList.contains('error')) say('');
+  }
 
   function check() {
     var a = authors();
     if (!clean(a[0].family)) return fail('Please write the first author\u2019s family name in Latin letters.', list.querySelector('[data-f=family]'));
     if (!clean($('keyword').value)) return fail('Please write the keyword in Latin letters.', $('keyword'));
-    if (!a.some(function (x) { return x.corresponding; })) return fail('Please tick the corresponding author.', list.querySelector('[data-f=corresponding]'));
-    if (!a.some(function (x) { return x.presenting; })) return fail('Please tick the presenting author.', list.querySelector('[data-f=presenting]'));
+    if (!a.some(function (x) { return x.corresponding; })) return fail('Please tick at least one corresponding author.', list.querySelector('[data-f=corresponding]'));
+    if (!a.some(function (x) { return x.presenting; })) return fail('Please tick at least one presenting author.', list.querySelector('[data-f=presenting]'));
     var files = [[$('word'), /\.docx?$/i, 'The Word file must end in .doc or .docx.'], [$('pdf'), /\.pdf$/i, 'The PDF file must end in .pdf.']];
     for (var i = 0; i < files.length; i++) {
       var f = files[i][0].files[0];
@@ -304,7 +315,7 @@
     $('done').scrollIntoView({ block: 'center' });
   });
 
-  form.addEventListener('input', preview);
+  form.addEventListener('input', function () { clearErrors(); preview(); });
   $('add').onclick = function () { addAuthor().querySelector('input').focus(); };
   addAuthor();
   form.hidden = false;
